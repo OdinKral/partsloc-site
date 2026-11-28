@@ -1,0 +1,21 @@
+id,feature,tier,status,verified_sha,verified_by,evidence,depends_on,doors
+F1,"read the PartsLoc product page: problems, six-step walkthrough, features, FAQ",,,,,index.html:1-105; README.md:index.html,index.html;style.css;img,
+F2,read the product page as Markdown for an assistant,,,,,index.html.md:1-60; README.md,index.html.md,
+F3,"read the privacy policy (what is stored, permissions, ML Kit diagnostics)",,,,,privacy.html; README.md:privacy.html; privacy.html.md,privacy.html;privacy.html.md,
+F4,read the short llms.txt index of the site and agent docs,,,,,llms.txt:1-25,llms.txt,
+F5,read the full site text for assistants in one file,,,,,"llms-full.txt (33 KB, skimmed only); README.md",llms-full.txt,
+F6,follow a link to the Ko-fi tip page,,,,,"index.html:91,105; README.md:1-4",index.html,
+F7,read the exact CSV import columns and rules the app accepts,,,,,agents/import-format.md:1-8,agents/import-format.md,
+F8,"check a CSV against the app's import rules, row by row (exit 0 importable, 1 errors)",,,,,"agents/check_import.py:1-9,152-175",agents/check_import.py;agents/partsloc-mcp/check_import.py,cli:agents/check_import.py
+F9,paste a setup-helper prompt into any assistant to turn a spreadsheet into an import CSV,,,,,agents/parts-crib-setup-helper.md:1-12,agents/parts-crib-setup-helper.md,
+F10,read how an assistant installs the local PartsLoc MCP helper step by step,,,,,agents/partsloc-mcp/INSTALL.md:1-60; agents/partsloc-mcp-helper.md,agents/partsloc-mcp/INSTALL.md;agents/partsloc-mcp-helper.md,
+F11,check a backup file loads and print how many parts and places it holds (--check),,,,,agents/partsloc-mcp/partsloc_mcp.py:1092-1106,agents/partsloc-mcp/partsloc_mcp.py,cli:agents/partsloc-mcp/partsloc_mcp.py --check
+F12,start the stdio MCP server over a PartsLoc backup (--backup file or folder),,,,,agents/partsloc-mcp/partsloc_mcp.py:1045-1112,agents/partsloc-mcp/partsloc_mcp.py,cli:agents/partsloc-mcp/partsloc_mcp.py
+F13,"ask whether a part is in stock: Yes / Probably / No with count, shelf and reasons",,,,,agents/partsloc-mcp/partsloc_mcp.py:1055-1063,agents/partsloc-mcp/partsloc_mcp.py,mcp:find_part
+F14,"ask where a part is kept, with counts per place and directions",,,,,agents/partsloc-mcp/partsloc_mcp.py:1065-1068,agents/partsloc-mcp/partsloc_mcp.py,mcp:where_is
+F15,"list what is stored in a shelf, bin, room or truck including places inside it",,,,,agents/partsloc-mcp/partsloc_mcp.py:1070-1073,agents/partsloc-mcp/partsloc_mcp.py,mcp:list_place
+F16,list parts that are LOW or OUT with ideal stock and supplier,,,,,agents/partsloc-mcp/partsloc_mcp.py:1075-1078,agents/partsloc-mcp/partsloc_mcp.py,mcp:low_stock
+F17,"make a printable label sheet PDF (Avery 5160, QR codes the app scans) as a new file",,,,,agents/partsloc-mcp/partsloc_mcp.py:1080-1083,agents/partsloc-mcp/partsloc_mcp.py,mcp:labels_for
+F18,"write a checked PartsLoc import CSV from rows as a new file, refusing on checker errors",,,,,agents/partsloc-mcp/partsloc_mcp.py:1085-1094,agents/partsloc-mcp/partsloc_mcp.py;agents/partsloc-mcp/check_import.py,mcp:make_import_file
+F19,"rebuild the generated pages (index.html, privacy.html, llms files) with python3 store/build-pages.py",,MISSING,,,"README.md:9-12 names store/build-pages.py, store/index.template.html, store/site_content.py and store/tests; no store/ folder exists in this repo",README.md,
+UBUNTU,runs on native Ubuntu (no WSL-only assumptions),,,,,"none seen (read: README.md, index.html links, agents/partsloc-mcp/INSTALL.md, header and main() of partsloc_mcp.py and check_import.py; grep for /home, /mnt, C:\ , odinkral found only Windows example paths for end users in agents/partsloc-mcp/INSTALL.md:82,97-101, which are instructions for customers, not assumptions). Not read line by line: partsloc_mcp.py body (1112 lines), llms-full.txt, agents/*.md bodies.",agents/partsloc-mcp/INSTALL.md,
